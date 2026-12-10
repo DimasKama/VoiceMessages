@@ -160,12 +160,12 @@ public class RecordVoiceMessageScreen extends OverlayScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
 
     }
 
     @Override
-    protected void actualRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    protected void actualRender(GuiGraphicsExtractor guiGraphics) {
         int bottomY = height - fromBottomY;
         guiGraphics.fill(leftX - 1, bottomY - 16, leftX + 243, bottomY + 1, 0xFFFFFFFF);
         guiGraphics.fill(leftX, bottomY - 15, leftX + 242, bottomY, 0xFFFF5555);
@@ -196,7 +196,7 @@ public class RecordVoiceMessageScreen extends OverlayScreen {
             guiGraphics.text(font, targetText, leftX + 247 + timeStrWidth + 40, bottomY - 12, 0xFFFFFFFF);
         }
 
-        super.actualRender(guiGraphics, mouseX, mouseY, delta);
+        super.actualRender(guiGraphics);
     }
 
 }

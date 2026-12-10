@@ -4,8 +4,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -70,7 +70,7 @@ public class PlaybackPlayer {
     private void renderPlayButton(GuiGraphicsExtractor guiGraphics) {
         Identifier id = playback.isPlaying() ? PAUSE_TEXTURE : PLAY_TEXTURE;
         guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 id,
                 playButtonRectangle.left(),
                 playButtonRectangle.top(),

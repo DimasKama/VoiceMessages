@@ -1,5 +1,6 @@
 package ru.dimaskama.voicemessages.client.screen;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -45,13 +46,19 @@ public abstract class OverlayScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        parent.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-        actualRender(guiGraphics, mouseX, mouseY, delta);
+    public void update(DeltaTracker deltaTracker) {
+        parent.update(deltaTracker);
+        super.update(deltaTracker);
     }
 
-    protected void actualRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        parent.extractRenderState(guiGraphics);
+        actualRender(guiGraphics);
+    }
+
+    protected void actualRender(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
     }
 
     @Override

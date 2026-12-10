@@ -99,7 +99,7 @@ public class VoiceMessageConfirmScreen extends OverlayScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
     }
 
     @Override
@@ -108,8 +108,8 @@ public class VoiceMessageConfirmScreen extends OverlayScreen {
     }
 
     @Override
-    protected void actualRender(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        super.actualRender(guiGraphics, mouseX, mouseY, delta);
+    protected void actualRender(GuiGraphicsExtractor guiGraphics) {
+        super.actualRender(guiGraphics);
         playbackPlayer.render(guiGraphics);
         if (targetText != null) {
             guiGraphics.text(font, targetText, targetTextX, targetTextY, 0xFFFFFFFF);

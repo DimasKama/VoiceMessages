@@ -1,2 +1,1 @@
-- Add Plasmo Voice compatibility
-- Use either Plasmo Voice or Simple Voice Chat as audio backend
+- Minecraft 26.4 update

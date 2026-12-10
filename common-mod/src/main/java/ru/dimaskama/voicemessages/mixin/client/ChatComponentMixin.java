@@ -40,7 +40,7 @@ abstract class ChatComponentMixin implements ChatComponentDuck {
         return false;
     }
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At("HEAD"))
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At("HEAD"))
     private void renderHead(CallbackInfo ci) {
         if (VoiceMessagesMod.isClientActive()) {
             if (voicemessages_visiblePlaybackPlayers == null) {

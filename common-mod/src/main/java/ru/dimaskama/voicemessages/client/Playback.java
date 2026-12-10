@@ -125,7 +125,7 @@ public class Playback {
                 ? Math.min(Math.max(20.0F * (float) Math.log10(rms), -127.0F), 0.0F)
                 : -127.0F;
 
-        return Mth.clamp(Mth.inverseLerp(db, -40.0F, -15.0F), 0.0F, 0.999F);
+        return Math.clamp(Mth.inverseLerp(db, -40.0F, -15.0F), 0.0F, 0.999F);
     }
 
     public static FloatList calculateAudioLevels(List<short[]> audio) {
